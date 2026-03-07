@@ -1,76 +1,68 @@
 <!DOCTYPE html>
-<html lang="ur">
+<html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Apexline Solutions - Premium Edition</title>
+    <title>Apexline Solutions | Interactive Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
          :root {
-            --primary: #FF6B6B;
-            --secondary: #4ECDC4;
-            --dark: #2D3436;
-            --glass: rgba(255, 255, 255, 0.15);
+            --accent: #00d2ff;
+            --secondary: #92fe9d;
+            --primary-bg: #0f172a;
+            --glass: rgba(255, 255, 255, 0.08);
         }
         
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Poppins', 'Segoe UI', sans-serif;
+            font-family: 'Poppins', sans-serif;
         }
         
         body {
-            background: radial-gradient(circle at top right, #2d3436, #000000);
+            /* پریمیم میش گریڈینٹ بیک گراؤنڈ */
+            background: radial-gradient(circle at 0% 0%, #1e293b 0%, #0f172a 100%);
             min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
             overflow-x: hidden;
             color: white;
+            position: relative;
         }
-        /* اینیمیٹڈ بیک گراؤنڈ شیپس */
+        /* اینیمیٹڈ بیک گراؤنڈ پارٹیکلز */
         
-        .bg-shapes {
+        .particles {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
             z-index: -1;
-            filter: blur(80px);
+            overflow: hidden;
         }
         
-        .shape {
+        .particle {
             position: absolute;
+            background: rgba(255, 255, 255, 0.1);
             border-radius: 50%;
-            animation: float 20s infinite alternate;
+            filter: blur(5px);
+            animation: float-around 25s infinite linear;
         }
         
-        .shape1 {
-            width: 400px;
-            height: 400px;
-            background: var(--primary);
-            top: -100px;
-            left: -100px;
-            opacity: 0.4;
-        }
-        
-        .shape2 {
-            width: 300px;
-            height: 300px;
-            background: var(--secondary);
-            bottom: -50px;
-            right: -50px;
-            opacity: 0.3;
-        }
-        
-        @keyframes float {
+        @keyframes float-around {
             0% {
-                transform: translate(0, 0) rotate(0deg);
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+            50% {
+                opacity: 0.5;
             }
             100% {
-                transform: translate(50px, 100px) rotate(30deg);
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
             }
         }
         
@@ -78,119 +70,94 @@
             width: 90%;
             max-width: 1200px;
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 50px;
-            align-items: center;
-            padding: 20px;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 60px;
+            z-index: 10;
         }
         /* برانڈ سیکشن */
         
-        .brand-box {
-            text-align: left;
+        .brand-side {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
         }
         
         .brand-title {
-            font-size: 5rem;
-            font-weight: 800;
-            line-height: 1;
-            background: linear-gradient(45deg, #fff, #4ECDC4);
+            font-size: 6rem;
+            font-weight: 900;
+            line-height: 0.85;
+            background: linear-gradient(135deg, #fff 30%, var(--accent));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            margin-bottom: 10px;
-            filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.3));
+            margin-bottom: 25px;
+            text-transform: uppercase;
         }
         
         .brand-tagline {
-            font-size: 1.2rem;
-            color: #ccc;
-            letter-spacing: 2px;
+            font-size: 1.4rem;
+            color: var(--accent);
+            letter-spacing: 5px;
+            font-weight: 300;
             text-transform: uppercase;
-            margin-left: 5px;
+            padding-left: 10px;
         }
-        /* گلاس فارم کارڈ */
+        /* ریئل گلاس فارم */
         
-        .premium-card {
+        .glass-card {
             background: var(--glass);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            padding: 50px;
-            border-radius: 40px;
-            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
-            position: relative;
-            overflow: hidden;
+            backdrop-filter: blur(30px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 35px;
+            padding: 45px;
+            box-shadow: 0 50px 100px rgba(0, 0, 0, 0.4);
         }
         
-        .premium-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
-            transition: 0.5s;
-        }
-        
-        .premium-card:hover::before {
-            left: 100%;
-            transition: 0.8s;
-        }
-        
-        .form-header {
+        .glass-card h2 {
+            font-size: 1.8rem;
             margin-bottom: 30px;
-        }
-        
-        .form-header h2 {
-            font-size: 2rem;
-            color: #fff;
-        }
-        
-        .form-header p {
-            color: #aaa;
-            font-size: 0.9rem;
+            font-weight: 600;
+            text-align: center;
+            letter-spacing: 1px;
         }
         
         .input-group {
             margin-bottom: 20px;
-            position: relative;
         }
         
         .input-group label {
             display: block;
+            font-size: 0.75rem;
+            color: #94a3b8;
             margin-bottom: 8px;
-            font-size: 0.85rem;
-            color: var(--secondary);
             font-weight: 600;
+            text-transform: uppercase;
         }
         
         input,
         select,
         textarea {
             width: 100%;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            padding: 15px;
+            padding: 14px 18px;
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
             border-radius: 12px;
             color: white;
-            font-size: 1rem;
-            transition: 0.3s;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
         }
         
         input:focus,
-        select:focus,
-        textarea:focus {
+        select:focus {
+            border-color: var(--accent);
+            background: rgba(15, 23, 42, 0.8);
+            box-shadow: 0 0 15px rgba(0, 210, 255, 0.3);
             outline: none;
-            border-color: var(--secondary);
-            background: rgba(255, 255, 255, 0.1);
-            box-shadow: 0 0 15px rgba(78, 205, 196, 0.3);
         }
-        /* پریمیم بٹن */
         
         .submit-btn {
             width: 100%;
             padding: 18px;
-            background: linear-gradient(45deg, var(--primary), #ff8787);
+            background: linear-gradient(90deg, #00d2ff 0%, #3a7bd5 100%);
             border: none;
             border-radius: 12px;
             color: white;
@@ -198,16 +165,57 @@
             font-weight: 700;
             cursor: pointer;
             transition: 0.4s;
-            box-shadow: 0 10px 20px rgba(255, 107, 107, 0.4);
-            margin-top: 10px;
+            margin-top: 15px;
+            box-shadow: 0 10px 25px rgba(0, 210, 255, 0.3);
         }
         
         .submit-btn:hover {
             transform: translateY(-3px);
-            box-shadow: 0 15px 30px rgba(255, 107, 107, 0.6);
-            letter-spacing: 1px;
+            box-shadow: 0 15px 35px rgba(0, 210, 255, 0.5);
+            filter: brightness(1.1);
         }
-        /* رسپانسو ڈیزائن */
+        /* فلوٹنگ کانٹیکٹ بار */
+        
+        .contact-stack {
+            position: fixed;
+            left: 30px;
+            bottom: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 100;
+        }
+        
+        .icon-circle {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 22px;
+            text-decoration: none;
+            transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .icon-circle:hover {
+            transform: scale(1.2) translateX(10px);
+            background: var(--accent);
+            border-color: white;
+        }
+        
+        .icon-circle.whatsapp:hover {
+            background: #25D366;
+        }
+        
+        .icon-circle.call:hover {
+            background: #f1c40f;
+            color: black;
+        }
         
         @media (max-width: 968px) {
             .container {
@@ -215,10 +223,11 @@
                 text-align: center;
             }
             .brand-title {
-                font-size: 3.5rem;
+                font-size: 4rem;
             }
-            .brand-box {
-                order: -1;
+            .contact-stack {
+                left: auto;
+                right: 20px;
             }
         }
     </style>
@@ -226,75 +235,83 @@
 
 <body>
 
-    <div class="bg-shapes">
-        <div class="shape shape1"></div>
-        <div class="shape shape2"></div>
-    </div>
+    <div class="particles" id="particle-container"></div>
 
     <div class="container">
-        <div class="brand-box">
+        <div class="brand-side">
             <h1 class="brand-title">Apexline<br>Solutions</h1>
-            <p class="brand-tagline">Elevating Education Through Innovation</p>
+            <p class="brand-tagline">Shaping the Future</p>
         </div>
 
-        <div class="premium-card">
-            <div class="form-header">
-                <h2>درخواست فارم</h2>
-                <p>براہ کرم اپنی تفصیلات درج کریں تاکہ ہم آپ سے رابطہ کر سکیں۔</p>
-            </div>
-
+        <div class="glass-card">
+            <h2>Application Portal</h2>
             <form action="#">
                 <div class="input-group">
-                    <label>پورا نام (Full Name)</label>
-                    <input type="text" placeholder="مثال: علی احمد" required>
+                    <label>Full Name</label>
+                    <input type="text" placeholder="Enter your full name" required>
                 </div>
 
                 <div class="input-group">
-                    <label>اسکول کا نام (School Name)</label>
-                    <input type="text" placeholder="اپنے ادارے کا نام لکھیں" required>
+                    <label>School or Campus Name</label>
+                    <input type="text" placeholder="Enter institution name" required>
                 </div>
 
                 <div style="display: flex; gap: 15px;">
                     <div class="input-group" style="flex: 1;">
-                        <label>کیٹیگری</label>
+                        <label>Category</label>
                         <select>
                             <option>Pre-Primary</option>
                             <option>Primary</option>
-                            <option>Secondary</option>
+                            <option>Intermediate</option>
                         </select>
                     </div>
                     <div class="input-group" style="flex: 1;">
-                        <label>فون نمبر</label>
-                        <input type="tel" placeholder="0300-0000000" required>
+                        <label>Contact Number</label>
+                        <input type="tel" placeholder="03xx-xxxxxxx" required>
                     </div>
                 </div>
 
                 <div class="input-group">
-                    <label>ای میل ایڈریس</label>
+                    <label>Email Address</label>
                     <input type="email" placeholder="example@mail.com" required>
                 </div>
 
                 <div class="input-group">
-                    <label>پیغام / تفصیل</label>
-                    <textarea rows="3" placeholder="مزید کچھ بتانا چاہیں..."></textarea>
+                    <label>Project Description</label>
+                    <textarea rows="3" placeholder="Briefly describe your requirements..."></textarea>
                 </div>
 
-                <button type="submit" class="submit-btn">جمع کروائیں (Submit Now)</button>
+                <button type="submit" class="submit-btn">SUBMIT APPLICATION</button>
             </form>
         </div>
     </div>
 
-    <script>
-        // ماؤس موومنٹ پر پیرا لیکس ایفیکٹ
-        document.addEventListener('mousemove', (e) => {
-            const shapes = document.querySelectorAll('.shape');
-            const x = e.clientX / window.innerWidth;
-            const y = e.clientY / window.innerHeight;
+    <div class="contact-stack">
+        <a href="https://yourwebsite.com" target="_blank" class="icon-circle" title="Visit Website">
+            <i class="fas fa-globe"></i>
+        </a>
+        <a href="https://wa.me/923001234567" target="_blank" class="icon-circle whatsapp" title="WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+        <a href="tel:+923001234567" class="icon-circle call" title="Call Us">
+            <i class="fas fa-phone-alt"></i>
+        </a>
+    </div>
 
-            shapes.forEach(shape => {
-                shape.style.transform = `translate(${x * 50}px, ${y * 50}px)`;
-            });
-        });
+    <script>
+        // خودکار پارٹیکلز بنانے کا اسکرپٹ
+        const container = document.getElementById('particle-container');
+        for (let i = 0; i < 20; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            const size = Math.random() * 80 + 10 + 'px';
+            particle.style.width = size;
+            particle.style.height = size;
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 20 + 's';
+            container.appendChild(particle);
+        }
     </script>
 </body>
 
